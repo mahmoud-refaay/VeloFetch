@@ -1,0 +1,76 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="Title">برنامج التنزيل VeloFetch</sys:String>
+    <sys:String x:Key="Home">الرئيسية</sys:String>
+    <sys:String x:Key="Downloads">التحميلات</sys:String>
+    <sys:String x:Key="History">السجل التاريخي</sys:String>
+    <sys:String x:Key="Settings">الإعدادات</sys:String>
+    <sys:String x:Key="ShellSubtitle">مدير تحميل سطح المكتب</sys:String>
+    <sys:String x:Key="ShellNavigation">التنقل</sys:String>
+    <sys:String x:Key="ShellReady">جاهز</sys:String>
+    <sys:String x:Key="StartingApp">جاري تشغيل VeloFetch</sys:String>
+    <sys:String x:Key="StartingAppDescription">جاري تجهيز التخزين وتحميل مساحة العمل...</sys:String>
+    
+    <sys:String x:Key="EnterUrl">أدخل رابط الفيديو</sys:String>
+    <sys:String x:Key="Analyze">تحليل الرابط</sys:String>
+    <sys:String x:Key="Download">تحميل</sys:String>
+    <sys:String x:Key="Analyzing">جاري تحليل الرابط...</sys:String>
+    <sys:String x:Key="AnalyzerSubtitle">حلل الرابط أولًا، ثم اضبط التحميل بالطريقة التي تريدها.</sys:String>
+    <sys:String x:Key="DownloadSetup">إعداد التحميل</sys:String>
+    <sys:String x:Key="DownloadSetupDescription">اختر النوع والجودة واسم الملف ومجلد الحفظ قبل إضافة المهمة إلى قائمة التحميل.</sys:String>
+    <sys:String x:Key="FileName">اسم الملف</sys:String>
+    <sys:String x:Key="SaveTo">الحفظ في</sys:String>
+    <sys:String x:Key="Browse">استعراض</sys:String>
+    <sys:String x:Key="DownloadType">نوع التحميل</sys:String>
+    <sys:String x:Key="QualityFormat">الجودة / الصيغة</sys:String>
+    <sys:String x:Key="SelectedOutput">الإخراج المحدد</sys:String>
+    <sys:String x:Key="OpenSourcePage">فتح صفحة المصدر</sys:String>
+    <sys:String x:Key="AnalyzeHint">حلل رابط فيديو لمعاينة الوسائط وفحص الصيغ المتاحة وتأكيد إعدادات التحميل.</sys:String>
+    <sys:String x:Key="FetchingMetadata">جاري جلب البيانات والصيغ المتاحة...</sys:String>
+    <sys:String x:Key="ReadyToQueue">جاهز للإضافة إلى القائمة</sys:String>
+    <sys:String x:Key="ReadyToQueueDescription">هذه هي الإعدادات التي ستستخدم عند الضغط على تحميل.</sys:String>
+    <sys:String x:Key="Mode">الوضع</sys:String>
+    <sys:String x:Key="SelectedFormat">الصيغة المحددة</sys:String>
+    <sys:String x:Key="TargetFile">الملف الهدف</sys:String>
+    <sys:String x:Key="AvailableFormats">الصيغ المتاحة</sys:String>
+    <sys:String x:Key="QueueEmpty">لا توجد تحميلات نشطة في القائمة.</sys:String>
+    <sys:String x:Key="HistoryEmpty">السجل فارغ.</sys:String>
+    <sys:String x:Key="Pause">إيقاف مؤقت</sys:String>
+    <sys:String x:Key="Resume">استئناف</sys:String>
+    <sys:String x:Key="Cancel">إلغاء</sys:String>
+    <sys:String x:Key="Delete">حذف</sys:String>
+    <sys:String x:Key="Play">تشغيل</sys:String>
+    <sys:String x:Key="OpenFolder">فتح المجلد</sys:String>
+    <sys:String x:Key="StatusPending">في الانتظار</sys:String>
+    <sys:String x:Key="StatusDownloading">جاري التحميل</sys:String>
+    <sys:String x:Key="Merging">جاري دمج الملفات...</sys:String>
+    <sys:String x:Key="StatusPaused">متوقف مؤقتًا</sys:String>
+    <sys:String x:Key="StatusCompleted">تم التحميل</sys:String>
+    <sys:String x:Key="StatusFailed">فشل</sys:String>
+    <sys:String x:Key="StatusCancelled">تم الإلغاء</sys:String>
+    <sys:String x:Key="DownloadActivity">نشاط التحميل</sys:String>
+    <sys:String x:Key="DownloadActivitySubtitle">التحميلات النشطة والمكتملة حديثًا تبقى هنا حتى تفتحها مباشرة.</sys:String>
+    <sys:String x:Key="HistorySubtitle">التحميلات المكتملة أو الفاشلة أو الملغاة محفوظة للوصول السريع.</sys:String>
+    
+    <sys:String x:Key="Theme">المظهر (الثيم)</sys:String>
+    <sys:String x:Key="Language">اللغة</sys:String>
+    <sys:String x:Key="DownloadFolder">مجلد التحميل</sys:String>
+    <sys:String x:Key="MaxConcurrent">التحميلات المتزامنة القصوى</sys:String>
+    <sys:String x:Key="SpeedLimit">تحديد سرعة التنزيل (بايت/ثانية)</sys:String>
+    <sys:String x:Key="Save">حفظ الإعدادات</sys:String>
+
+    <sys:String x:Key="TableTitle">العنوان</sys:String>
+    <sys:String x:Key="TableResolution">الدقة</sys:String>
+    <sys:String x:Key="TableSize">الحجم</sys:String>
+    <sys:String x:Key="TableProgress">التقدم</sys:String>
+    <sys:String x:Key="TableSpeed">السرعة</sys:String>
+    <sys:String x:Key="TableStatus">الحالة</sys:String>
+    <sys:String x:Key="TableActions">الإجراءات</sys:String>
+
+    <sys:String x:Key="FormatGridHeader">اختر الجودة والحجم المناسبين</sys:String>
+    <sys:String x:Key="Developers">Developers</sys:String>
+    <sys:String x:Key="DevelopersSubtitle">Backend .NET developers who worked on VeloFetch and their public profiles.</sys:String>
+    <sys:String x:Key="DevelopersEditHint">VeloFetch is built by Luai Anwar Alarify and Mahmoud Ahmed.</sys:String>
+    <FlowDirection x:Key="FlowDirection">RightToLeft</FlowDirection>
+</ResourceDictionary>

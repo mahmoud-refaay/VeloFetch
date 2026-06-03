@@ -1,0 +1,94 @@
+<UserControl x:Class="VeloFetch.UI.Views.DevelopersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="0,0,0,18">
+            <TextBlock Text="{DynamicResource Developers}" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource Text}"/>
+            <TextBlock Text="{DynamicResource DevelopersSubtitle}" FontSize="13" Foreground="{DynamicResource SubText}" Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" CornerRadius="16" Background="{DynamicResource CardGradientBrush}" BorderBrush="{DynamicResource Border}" BorderThickness="1" Padding="24">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Background="{DynamicResource BgRaisedBrush}" BorderBrush="{DynamicResource Border}" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,0,18">
+                    <TextBlock Text="{DynamicResource DevelopersEditHint}" Foreground="{DynamicResource SubText}" TextWrapping="Wrap"/>
+                </Border>
+
+                <ItemsControl Grid.Row="1" ItemsSource="{Binding Developers}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="2"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{DynamicResource BgRaisedBrush}" BorderBrush="{DynamicResource Border}" BorderThickness="1" CornerRadius="14" Padding="20" Margin="0,0,16,0">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Width="86" Height="86" CornerRadius="43" BorderBrush="{DynamicResource Border}" BorderThickness="1">
+                                            <Border.OpacityMask>
+                                                <VisualBrush>
+                                                    <VisualBrush.Visual>
+                                                        <Border Width="86" Height="86" CornerRadius="43" Background="Black"/>
+                                                    </VisualBrush.Visual>
+                                                </VisualBrush>
+                                            </Border.OpacityMask>
+                                            <Border.Background>
+                                                <ImageBrush ImageSource="{Binding ImagePath}" Stretch="UniformToFill"/>
+                                            </Border.Background>
+                                        </Border>
+                                        <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" Foreground="{DynamicResource Text}" FontSize="18" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding Role}" Foreground="{DynamicResource SubText}" FontSize="13" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <TextBlock Grid.Row="1" Text="{Binding Contribution}" Foreground="{DynamicResource SubText}" FontSize="13" TextWrapping="Wrap" Margin="0,18,0,0"/>
+
+                                    <StackPanel Grid.Row="2" Margin="0,20,0,0">
+                                        <TextBlock Text="GitHub" Foreground="{DynamicResource Text}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding GitHubUrl}" Foreground="{DynamicResource SubText}" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,4,0,12"/>
+                                        <TextBlock Text="LinkedIn" Foreground="{DynamicResource Text}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding LinkedInUrl}" Foreground="{DynamicResource SubText}" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,4,0,12"/>
+                                        <TextBlock Text="Portfolio" Foreground="{DynamicResource Text}" FontWeight="SemiBold" Visibility="{Binding PortfolioUrl, Converter={StaticResource NotNullToVis}}"/>
+                                        <TextBlock Text="{Binding PortfolioUrl}" Foreground="{DynamicResource SubText}" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,4,0,0" Visibility="{Binding PortfolioUrl, Converter={StaticResource NotNullToVis}}"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                                        <Button Content="GitHub" Style="{StaticResource SecondaryButton}" Padding="14,8" Margin="0,0,8,0" Command="{Binding DataContext.OpenGitHubCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"/>
+                                        <Button Content="Portfolio" Style="{StaticResource SecondaryButton}" Padding="14,8" Margin="0,0,8,0" Visibility="{Binding PortfolioUrl, Converter={StaticResource NotNullToVis}}" Command="{Binding DataContext.OpenPortfolioCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"/>
+                                        <Button Content="LinkedIn" Style="{StaticResource ActionButton}" Padding="14,8" Command="{Binding DataContext.OpenLinkedInCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

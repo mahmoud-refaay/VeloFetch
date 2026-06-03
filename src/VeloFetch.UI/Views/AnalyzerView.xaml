@@ -1,0 +1,268 @@
+<UserControl x:Class="VeloFetch.UI.Views.AnalyzerView"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:models="clr-namespace:VeloFetch.Core.Models;assembly=VeloFetch.Core">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <Grid Margin="24">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Margin="0,0,0,20">
+                        <TextBlock Text="{DynamicResource EnterUrl}" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource Text}"/>
+                        <TextBlock Text="{DynamicResource AnalyzerSubtitle}" FontSize="14" Foreground="{DynamicResource SubText}" Margin="0,8,0,0"/>
+                    </StackPanel>
+
+                    <Border Grid.Row="1" CornerRadius="16" Background="{DynamicResource CardGradientBrush}" BorderBrush="{DynamicResource Border}" BorderThickness="1" Padding="18" Margin="0,0,0,20">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Text="{Binding Url, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Padding="16,0" Height="54" Background="{DynamicResource BgFieldBrush}" Foreground="{DynamicResource Text}" BorderBrush="{DynamicResource Border}" BorderThickness="1" VerticalContentAlignment="Center">
+                                <TextBox.Resources>
+                                    <Style TargetType="{x:Type Border}">
+                                        <Setter Property="CornerRadius" Value="10"/>
+                                    </Style>
+                                </TextBox.Resources>
+                            </TextBox>
+                            <Button Grid.Column="1" Command="{Binding AnalyzeCommand}" Style="{StaticResource ActionButton}" Content="{DynamicResource Analyze}" Width="138" Height="54" Margin="12,0,0,0"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Row="2" CornerRadius="18" Background="{DynamicResource CardGradientBrush}" BorderBrush="{DynamicResource Border}" BorderThickness="1" Padding="24" Margin="0,0,0,20">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource DownloadSetup}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource Text}"/>
+                                <TextBlock Text="{DynamicResource DownloadSetupDescription}" Foreground="{DynamicResource SubText}" Margin="0,6,0,0"/>
+                            </StackPanel>
+
+                            <Grid Grid.Row="1" Margin="0,20,0,0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Margin="0,0,12,16">
+                                    <TextBlock Text="{DynamicResource FileName}" FontWeight="SemiBold" Foreground="{DynamicResource Text}" Margin="0,0,0,8"/>
+                                    <TextBox Text="{Binding OutputFileName, UpdateSourceTrigger=PropertyChanged}" Padding="16,0" Height="52" Background="{DynamicResource BgFieldBrush}" Foreground="{DynamicResource Text}" BorderBrush="{DynamicResource Border}" BorderThickness="1">
+                                        <TextBox.Resources>
+                                            <Style TargetType="{x:Type Border}">
+                                                <Setter Property="CornerRadius" Value="10"/>
+                                            </Style>
+                                        </TextBox.Resources>
+                                    </TextBox>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Margin="12,0,0,16">
+                                    <TextBlock Text="{DynamicResource SaveTo}" FontWeight="SemiBold" Foreground="{DynamicResource Text}" Margin="0,0,0,8"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Text="{Binding DownloadDirectory, UpdateSourceTrigger=PropertyChanged}" Padding="16,0" Height="52" Background="{DynamicResource BgFieldBrush}" Foreground="{DynamicResource Text}" BorderBrush="{DynamicResource Border}" BorderThickness="1">
+                                            <TextBox.Resources>
+                                                <Style TargetType="{x:Type Border}">
+                                                    <Setter Property="CornerRadius" Value="10"/>
+                                                </Style>
+                                            </TextBox.Resources>
+                                        </TextBox>
+                                        <Button Grid.Column="1" Command="{Binding BrowseDownloadDirectoryCommand}" Style="{StaticResource SecondaryButton}" Content="{DynamicResource Browse}" Height="52" Padding="16,11" Margin="10,0,0,0"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Margin="0,0,12,0">
+                                    <TextBlock Text="{DynamicResource DownloadType}" FontWeight="SemiBold" Foreground="{DynamicResource Text}" Margin="0,0,0,8"/>
+                                    <ComboBox Style="{StaticResource DarkComboBox}" ItemsSource="{Binding DownloadModes}" SelectedItem="{Binding SelectedDownloadMode}" IsEnabled="{Binding HasMetadata}"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Grid.Column="1" Margin="12,0,0,0">
+                                    <TextBlock Text="{DynamicResource QualityFormat}" FontWeight="SemiBold" Foreground="{DynamicResource Text}" Margin="0,0,0,8"/>
+                                    <ComboBox Style="{StaticResource DarkComboBox}" ItemsSource="{Binding AvailableFormats}" SelectedItem="{Binding SelectedFormat}" IsEnabled="{Binding HasFormats}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate DataType="{x:Type models:FormatOption}">
+                                                <TextBlock Text="{Binding DisplayInfo}" Foreground="{DynamicResource Text}" TextTrimming="CharacterEllipsis"/>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Grid.Row="2" Margin="0,18,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource SelectedOutput}" FontWeight="SemiBold" Foreground="{DynamicResource Text}"/>
+                                    <TextBlock Text="{Binding SelectedFormat.DisplayInfo}" Foreground="{DynamicResource SubText}" Margin="0,4,0,0"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Command="{Binding OpenSourcePageCommand}" Style="{StaticResource SecondaryButton}" Content="{DynamicResource OpenSourcePage}" Height="46" Padding="18,11" Margin="0,0,12,0"/>
+                                    <Button Command="{Binding DownloadCommand}" Style="{StaticResource ActionButton}" Content="{DynamicResource Download}" Height="46" Width="160"/>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Row="3" CornerRadius="18" Background="{DynamicResource CardGradientBrush}" BorderBrush="{DynamicResource Border}" BorderThickness="1" Padding="24" MinHeight="360">
+                        <Grid>
+                            <Border CornerRadius="16" BorderThickness="1" BorderBrush="{DynamicResource Border}" Margin="0"/>
+
+                            <TextBlock Text="{DynamicResource AnalyzeHint}" Foreground="{DynamicResource SubText}" FontSize="15" TextWrapping="Wrap" Width="520" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Visibility="{Binding ShowAnalyzeHint, Converter={StaticResource BoolToVis}}"/>
+
+                            <TextBlock Text="{Binding ErrorMessage}" Foreground="#F87171" FontSize="15" TextWrapping="Wrap" Width="620" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}"/>
+
+                            <Border VerticalAlignment="Center" HorizontalAlignment="Center" Padding="24,20" Background="{DynamicResource ContentSurfaceBrush}" CornerRadius="16" BorderBrush="{DynamicResource Border}" BorderThickness="1" Visibility="{Binding IsAnalyzing, Converter={StaticResource BoolToVis}}">
+                                <StackPanel Width="320">
+                                    <TextBlock Text="{DynamicResource Analyzing}" Foreground="{DynamicResource Text}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{DynamicResource FetchingMetadata}" Foreground="{DynamicResource SubText}" Margin="0,8,0,14" HorizontalAlignment="Center"/>
+                                    <ProgressBar IsIndeterminate="True" Width="320" Height="12" Foreground="{DynamicResource Primary}" Background="{DynamicResource BgFieldBrush}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Grid Visibility="{Binding HasMetadata, Converter={StaticResource BoolToVis}}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Margin="0,0,0,20">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="260"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border CornerRadius="14" ClipToBounds="True" Background="{DynamicResource BgFieldBrush}" Width="260" Height="156" BorderBrush="{DynamicResource Border}" BorderThickness="1">
+                                        <Image Source="{Binding Metadata.ThumbnailUrl}" Stretch="UniformToFill"/>
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" Margin="18,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Metadata.Title}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Text}" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding Metadata.Uploader}" FontSize="14" Foreground="{DynamicResource SubText}" Margin="0,8,0,0"/>
+                                        <TextBlock Text="{Binding Url}" FontSize="13" Foreground="{DynamicResource SubText}" TextTrimming="CharacterEllipsis" Margin="0,4,0,0"/>
+                                        <WrapPanel Margin="0,12,0,0">
+                                            <Border Background="{DynamicResource BgFieldBrush}" BorderBrush="{DynamicResource Border}" BorderThickness="1" CornerRadius="10" Padding="10,6" Margin="0,0,10,0">
+                                                <TextBlock Text="{Binding Metadata.DisplayDuration}" Foreground="{DynamicResource Text}" FontWeight="SemiBold"/>
+                                            </Border>
+                                            <Border Background="{DynamicResource BgFieldBrush}" BorderBrush="{DynamicResource Border}" BorderThickness="1" CornerRadius="10" Padding="10,6" Margin="0,0,10,0">
+                                                <TextBlock Text="{Binding SelectedDownloadMode}" Foreground="{DynamicResource Text}" FontWeight="SemiBold"/>
+                                            </Border>
+                                            <Border Background="{DynamicResource BgFieldBrush}" BorderBrush="{DynamicResource Border}" BorderThickness="1" CornerRadius="10" Padding="10,6">
+                                                <TextBlock Text="{Binding AvailableFormats.Count, StringFormat={}Formats: {0}}" Foreground="{DynamicResource Text}" FontWeight="SemiBold"/>
+                                            </Border>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Grid.Row="1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="300"/>
+                                        <ColumnDefinition Width="16"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Background="{DynamicResource BgRaisedBrush}" BorderBrush="{DynamicResource Border}" BorderThickness="1" CornerRadius="16" Padding="18">
+                                        <StackPanel>
+                                            <TextBlock Text="{DynamicResource ReadyToQueue}" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource Text}"/>
+                                            <TextBlock Text="{DynamicResource ReadyToQueueDescription}" Foreground="{DynamicResource SubText}" Margin="0,6,0,18" TextWrapping="Wrap"/>
+
+                                            <TextBlock Text="{DynamicResource Mode}" FontWeight="SemiBold" Foreground="{DynamicResource Text}"/>
+                                            <TextBlock Text="{Binding SelectedDownloadMode}" Foreground="{DynamicResource SubText}" Margin="0,4,0,14"/>
+
+                                            <TextBlock Text="{DynamicResource SelectedFormat}" FontWeight="SemiBold" Foreground="{DynamicResource Text}"/>
+                                            <TextBlock Text="{Binding SelectedFormat.DisplayInfo}" Foreground="{DynamicResource SubText}" Margin="0,4,0,14" TextWrapping="Wrap"/>
+
+                                            <TextBlock Text="{DynamicResource TargetFile}" FontWeight="SemiBold" Foreground="{DynamicResource Text}"/>
+                                            <TextBlock Text="{Binding OutputFileName}" Foreground="{DynamicResource SubText}" Margin="0,4,0,14" TextWrapping="Wrap"/>
+
+                                            <TextBlock Text="{DynamicResource DownloadFolder}" FontWeight="SemiBold" Foreground="{DynamicResource Text}"/>
+                                            <TextBlock Text="{Binding DownloadDirectory}" Foreground="{DynamicResource SubText}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Grid Grid.Column="2">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Text="{DynamicResource AvailableFormats}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource Text}" Margin="0,4,0,12"/>
+                                        <ListBox Grid.Row="1" ItemsSource="{Binding AvailableFormats}" SelectedItem="{Binding SelectedFormat}" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Text}" ScrollViewer.VerticalScrollBarVisibility="Auto" PreviewMouseWheel="ListBox_PreviewMouseWheel">
+                                            <ListBox.ItemContainerStyle>
+                                                <Style TargetType="ListBoxItem">
+                                                    <Setter Property="Padding" Value="0"/>
+                                                    <Setter Property="Margin" Value="0,0,0,10"/>
+                                                    <Setter Property="Background" Value="Transparent"/>
+                                                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="ListBoxItem">
+                                                                <Border x:Name="FormatBorder" CornerRadius="12" Background="{DynamicResource BgRaisedBrush}" BorderBrush="{DynamicResource Border}" BorderThickness="1" Padding="14">
+                                                                    <ContentPresenter/>
+                                                                </Border>
+                                                                <ControlTemplate.Triggers>
+                                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                                        <Setter TargetName="FormatBorder" Property="BorderBrush" Value="{DynamicResource Primary}"/>
+                                                                        <Setter Property="Cursor" Value="Hand"/>
+                                                                    </Trigger>
+                                                                    <Trigger Property="IsSelected" Value="True">
+                                                                        <Setter TargetName="FormatBorder" Property="Background" Value="{DynamicResource BgHoverBrush}"/>
+                                                                        <Setter TargetName="FormatBorder" Property="BorderBrush" Value="{DynamicResource Primary}"/>
+                                                                    </Trigger>
+                                                                </ControlTemplate.Triggers>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </ListBox.ItemContainerStyle>
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate DataType="{x:Type models:FormatOption}">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <StackPanel>
+                                                            <TextBlock Text="{Binding Resolution}" Foreground="{DynamicResource Text}" FontWeight="Bold"/>
+                                                            <TextBlock Text="{Binding DisplayInfo}" Foreground="{DynamicResource SubText}" FontSize="13" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                                                        </StackPanel>
+                                                        <Border Grid.Column="1" CornerRadius="10" Background="{DynamicResource BgFieldBrush}" BorderBrush="{DynamicResource Border}" BorderThickness="1" Padding="10,5" Margin="14,0,0,0" VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding DisplaySize}" Foreground="{DynamicResource Text}" FontSize="13" FontWeight="SemiBold"/>
+                                                        </Border>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
+                                    </Grid>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </ScrollViewer>
+</UserControl>
+

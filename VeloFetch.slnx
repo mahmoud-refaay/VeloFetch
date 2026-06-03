@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VeloFetch.Application/VeloFetch.Application.csproj" />
+    <Project Path="src/VeloFetch.Core/VeloFetch.Core.csproj" />
+    <Project Path="src/VeloFetch.Infrastructure/VeloFetch.Infrastructure.csproj" />
+    <Project Path="src/VeloFetch.UI/VeloFetch.UI.csproj" />
+  </Folder>
+</Solution>

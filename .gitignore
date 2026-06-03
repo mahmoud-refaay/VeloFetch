@@ -1,0 +1,21 @@
+## Build outputs
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+
+## IDE and user settings
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## OS files
+[Tt]humbs.db
+[Dd]s_Store
+
+## VeloFetch specific outputs
+artifacts/publish/
+artifacts/installer/
+binaries/
+Binaries/

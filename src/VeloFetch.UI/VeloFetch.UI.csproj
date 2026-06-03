@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\VeloFetch.Application\VeloFetch.Application.csproj" />
+    <ProjectReference Include="..\VeloFetch.Infrastructure\VeloFetch.Infrastructure.csproj" />
+    <ProjectReference Include="..\VeloFetch.Core\VeloFetch.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Backgrounds\settings_bg.png" />
+    <Resource Include="Assets\Developers\luai-anwar-alarify.png" />
+    <Resource Include="Assets\Developers\mahmoud ahmed.jpeg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Binaries\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>VeloFetch</AssemblyName>
+    <RootNamespace>VeloFetch.UI</RootNamespace>
+    <Product>VeloFetch</Product>
+    <Company>VeloFetch</Company>
+    <Authors>VeloFetch Team</Authors>
+    <Version>0.1.0</Version>
+    <FileVersion>0.1.0.0</FileVersion>
+    <ApplicationIcon>Assets\velofetch.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+
+</Project>
