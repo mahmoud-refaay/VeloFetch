@@ -19,6 +19,7 @@
     <sys:String x:Key="Analyze">Analyze</sys:String>
     <sys:String x:Key="Download">Download</sys:String>
     <sys:String x:Key="Analyzing">Analyzing URL...</sys:String>
+    <sys:String x:Key="ErrorBlockedUrl">Access to this site is blocked due to safety content filtering.</sys:String>
     <sys:String x:Key="AnalyzerSubtitle">Analyze first, then configure the download exactly how you want it.</sys:String>
     <sys:String x:Key="DownloadSetup">Download Setup</sys:String>
     <sys:String x:Key="DownloadSetupDescription">Choose the mode, target quality, file name, and save location before adding the job to the queue.</sys:String>

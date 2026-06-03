@@ -16,6 +16,7 @@
     <sys:String x:Key="Analyze">تحليل الرابط</sys:String>
     <sys:String x:Key="Download">تحميل</sys:String>
     <sys:String x:Key="Analyzing">جاري تحليل الرابط...</sys:String>
+    <sys:String x:Key="ErrorBlockedUrl">تم حظر الوصول لهذا الموقع لمخالفته شروط الأمان والمحتوى.</sys:String>
     <sys:String x:Key="AnalyzerSubtitle">حلل الرابط أولًا، ثم اضبط التحميل بالطريقة التي تريدها.</sys:String>
     <sys:String x:Key="DownloadSetup">إعداد التحميل</sys:String>
     <sys:String x:Key="DownloadSetupDescription">اختر النوع والجودة واسم الملف ومجلد الحفظ قبل إضافة المهمة إلى قائمة التحميل.</sys:String>

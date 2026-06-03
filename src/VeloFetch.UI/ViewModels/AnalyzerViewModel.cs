@@ -177,6 +177,13 @@ namespace VeloFetch.UI.ViewModels
                 var normalizedUrl = Url.Trim();
                 Url = normalizedUrl;
 
+                if (await IsUrlBlockedByFamilyDnsAsync(normalizedUrl))
+                {
+                    ErrorMessage = System.Windows.Application.Current?.TryFindResource("ErrorBlockedUrl") as string 
+                        ?? "Access to this site is blocked due to safety content filtering.";
+                    return;
+                }
+
                 using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(90));
                 Metadata = await _downloadEngine.AnalyzeUrlAsync(normalizedUrl, cts.Token);
                 RefreshAvailableFormats();
@@ -210,6 +217,13 @@ namespace VeloFetch.UI.ViewModels
             {
                 var normalizedUrl = Url.Trim();
                 Url = normalizedUrl;
+
+                if (await IsUrlBlockedByFamilyDnsAsync(normalizedUrl))
+                {
+                    ErrorMessage = System.Windows.Application.Current?.TryFindResource("ErrorBlockedUrl") as string 
+                        ?? "Access to this site is blocked due to safety content filtering.";
+                    return;
+                }
 
                 await _queueManager.AddJobAsync(
                     normalizedUrl,
@@ -342,6 +356,64 @@ namespace VeloFetch.UI.ViewModels
             if (dialog.ShowDialog() == WinForms.DialogResult.OK && !string.IsNullOrWhiteSpace(dialog.SelectedPath))
             {
                 DownloadDirectory = dialog.SelectedPath;
+            }
+        }
+
+        private async Task<bool> IsUrlBlockedByFamilyDnsAsync(string url)
+        {
+            try
+            {
+                var host = ExtractHost(url);
+                if (string.IsNullOrWhiteSpace(host)) return false;
+
+                using var client = new System.Net.Http.HttpClient();
+                client.Timeout = TimeSpan.FromSeconds(5);
+                client.DefaultRequestHeaders.Add("Accept", "application/dns-json");
+
+                var queryUrl = $"https://family.cloudflare-dns.com/dns-query?name={Uri.EscapeDataString(host)}&type=A";
+                var responseString = await client.GetStringAsync(queryUrl);
+
+                using var doc = System.Text.Json.JsonDocument.Parse(responseString);
+                var root = doc.RootElement;
+
+                if (root.TryGetProperty("Answer", out var answerProp) && answerProp.ValueKind == System.Text.Json.JsonValueKind.Array)
+                {
+                    foreach (var item in answerProp.EnumerateArray())
+                    {
+                        if (item.TryGetProperty("data", out var dataProp))
+                        {
+                            var data = dataProp.GetString();
+                            if (data == "0.0.0.0" || data == "::")
+                            {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                // Fallback in case of timeout or offline mode
+            }
+
+            return false;
+        }
+
+        private static string ExtractHost(string url)
+        {
+            try
+            {
+                if (!url.StartsWith("http://", StringComparison.OrdinalIgnoreCase) && 
+                    !url.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+                {
+                    url = "https://" + url;
+                }
+                var uri = new Uri(url);
+                return uri.Host;
+            }
+            catch
+            {
+                return string.Empty;
             }
         }
     }
